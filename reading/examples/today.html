@@ -162,18 +162,41 @@ div.note li { margin-bottom: 8px; }
   pre { max-width: 100%; overflow-x: auto; }
 }
 
-/* iPhone：予定は時刻を上・内容を下の2段に。行の背景も本文と同じ左右の余白の内側に収める */
+/* iPhone：全体を一段小さく・詰める。PC の幅は変えない。
+   本文 15px・行の高さ 1.7、左右の余白 16px。見出しは 13px、段のあいだ 36px、箇条の間 8px。
+   予定は時刻を上・内容を下の2段に。行の背景も本文と同じ左右の余白の内側に収める */
 @media (max-width: 430px) {
-  body { padding: 32px 20px 48px; font-size: 17px; }
-  .summary { font-size: 19px; }
-  .lead { font-size: 20px; }
-  main h2, details { margin-top: 48px; }
+  body { padding: 20px 16px 40px; font-size: 15px; line-height: 1.7; }
+  main h1 { font-size: 13px; margin-bottom: 8px; }
+  main h2 { font-size: 13px; margin-bottom: 10px; }
+  main h3 { font-size: 15px; margin: 28px 0 6px; }
+  .summary { font-size: 17px; line-height: 1.65; }
+  .lead { font-size: 18px; line-height: 1.6; }
+  main h2, details { margin-top: 36px; }
+  details summary { font-size: 13px; }
+  p { margin-bottom: 10px; }
+  li { margin-bottom: 8px; }
+  ul.todo li { margin-bottom: 10px; padding-left: 28px; }
+  ul.todo li::before { width: 18px; height: 18px; top: calc(.85em - 9px); }
+  ul.todo li.done::after { left: 6.5px; top: calc(.85em - 6px); }
+  ul.log li { padding-left: 28px; }
+  ul.todo .wait, li > .wait:first-child, li > .err:first-child { font-size: 13px; }
   ul.plan { margin: 0; }
-  ul.plan li, ul.plan.later li { grid-template-columns: 1fr; padding: 8px 12px; }
-  ul.plan .time { text-align: left; font-size: 14px; line-height: 1.5; }
-  ul.plan .links { white-space: normal; }
-  table { font-size: 15px; margin: 4px 0 20px; max-width: 100%; }
-  th, td { padding-left: 12px; padding-right: 12px; }
+  ul.plan li, ul.plan.later li { grid-template-columns: 1fr; padding: 6px 10px; border-radius: 10px; }
+  ul.plan .time { text-align: left; font-size: 13px; line-height: 1.5; }
+  ul.plan .links { font-size: 13px; white-space: normal; }
+  ul.plan.later { font-size: 14px; line-height: 1.6; }
+  p.later { font-size: 13px; margin-top: 20px; }
+  .note, .sub, .meta, .muted, .small, blockquote { font-size: 13px; }
+  p.note { margin-top: 40px; }
+  div.note { margin-top: 44px; }
+  figure { margin: 12px 0 24px; }
+  figcaption { font-size: 12.5px; }
+  pre { font-size: 14px; line-height: 1.65; padding: 12px 14px; }
+  code { font-size: 13px; }
+  table { font-size: 14px; line-height: 1.55; margin: 4px 0 16px; max-width: 100%; }
+  th { font-size: 12.5px; }
+  th, td { padding: 8px 10px; }
 }
 
 /* ほかの読み物でよく使う形（reading-style apply でそろえるときの受け皿）。
